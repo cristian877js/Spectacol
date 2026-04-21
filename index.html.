@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sincronizare Stadion</title>
+    <style>
+        body { margin: 0; background: black; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; color: white; font-family: sans-serif; overflow: hidden; }
+        #ceas { font-size: 30px; margin-bottom: 20px; }
+        .mesaj { font-size: 18px; text-align: center; padding: 20px; }
+    </style>
+</head>
+<body>
+    <div id="ceas">Se încarcă ora...</div>
+    <div class="mesaj">Animația pornește la ora fixă (ex: minutul :00 sau :30)</div>
+
+    <script>
+        function actualizeaza() {
+            const acum = new Date();
+            const secunde = acum.getSeconds();
+            const milisecunde = acum.getMilliseconds();
+            
+            // Afișăm ora pe ecran
+            document.getElementById('ceas').innerText = acum.toLocaleTimeString();
+
+            // REGULA DE SINCRONIZARE:
+            // Dacă secundele sunt între 0 și 5, ecranul se face ROȘU
+            // Dacă secundele sunt între 5 și 10, ecranul se face GALBEN
+            // Altfel rămâne NEGRU
+            if (secunde >= 0 && secunde < 5) {
+                document.body.style.backgroundColor = "red";
+            } else if (secunde >= 5 && secunde < 10) {
+                document.body.style.backgroundColor = "yellow";
+            } else {
+                document.body.style.backgroundColor = "black";
+            }
+
+            requestAnimationFrame(actualizeaza);
+        }
+        actualizeaza();
+    </script>
+</body>
+</html>
